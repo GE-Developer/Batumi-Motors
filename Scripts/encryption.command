@@ -27,6 +27,10 @@ plain_files() {
     (cd "$1" && find . -type f ! -name "$1.enc" ! -name ".DS_Store") | sort
 }
 
+archived_files() {
+    (cd "$1" && find . -type f ! -name ".DS_Store") | sort
+}
+
 archive_of() {
     if [ -f "$1/$1.enc" ]; then
         echo "$1/$1.enc"
@@ -59,6 +63,37 @@ show_status() {
 }
 
 lock() {
+    pending=0
+
+    for folder in $folders; do
+        [ -d "$folder" ] || continue
+
+        # A file in a subfolder with the archive's name would be left out of
+        # the archive and then deleted together with the readable files.
+        if [ -n "$(find "$folder" -mindepth 2 -type f -name "$folder.enc")" ]; then
+            echo "$folder: a file in a subfolder is named $folder.enc, rename it first. Nothing changed" >&2
+            exit 1
+        fi
+
+        if [ -n "$(plain_files "$folder")" ]; then
+            pending=1
+        fi
+    done
+
+    if [ "$pending" -eq 0 ]; then
+        found=0
+
+        for folder in $folders; do
+            if [ -f "$folder/$folder.enc" ]; then
+                echo "$folder: already encrypted"
+                found=1
+            fi
+        done
+
+        [ "$found" -eq 1 ] || echo "Nothing to encrypt: Notes and Secrets have no files"
+        exit 0
+    fi
+
     known=0
 
     for folder in $folders; do
@@ -98,6 +133,22 @@ lock() {
         fi
     done
 
+    # New files put next to an archive that was never decrypted: rebuilding the
+    # archive from the folder alone would drop everything that is only inside it.
+    for folder in $folders; do
+        [ -f "$folder/$folder.enc" ] && [ -d "$work/old/$folder" ] || continue
+
+        missing="$(comm -23 <(archived_files "$work/old/$folder") <(plain_files "$folder"))"
+
+        if [ -n "$missing" ]; then
+            echo "$folder is still encrypted, and new files were put next to the archive." >&2
+            echo "Encrypting now would drop these files from the archive:" >&2
+            echo "$missing" >&2
+            echo "Decrypt first (d), your new files stay in place, then encrypt again. Nothing changed" >&2
+            exit 1
+        fi
+    done
+
     for folder in $folders; do
         [ -d "$folder" ] || continue
         archive="$folder/$folder.enc"
@@ -122,7 +173,7 @@ lock() {
             encrypt "$work/$folder.tar.gz" "$work/$folder.enc"
 
             if ! decrypt "$work/$folder.enc" "$work/check/$folder" || ! same "$work/check/$folder" "$folder" "$folder.enc"; then
-                echo "$folder: archive check failed, files left untouched" >&2
+                echo "$folder: archive check failed, files left untouched. Empty folders and symbolic links inside $folder can cause this" >&2
                 exit 1
             fi
 
