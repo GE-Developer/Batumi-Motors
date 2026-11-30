@@ -1,7 +1,30 @@
-# Finder's own files. They appear by themselves and have nothing to do with the site.
+# Finder's own files. They appear by themselves and have nothing to do with
+# the project.
 .DS_Store
 
-# The project has no dependencies, but if it ever gets any — they do not go into
+# What goes to GitHub from the top of the folder: these, and nothing else.
+# Anything new put up here stays on this Mac until it gets a line of its own.
+/*
+!/.gitignore
+!/README.md
+!/Notes/
+!/Secrets/
+!/Scripts/
+!/WEB/
+
+# Project notes and secrets. Only their encrypted archives go into the
+# repository; the readable files stay on this Mac. Scripts/encryption.command
+# makes the archives and opens them again — the same script as in the other
+# projects. Encrypt before committing: while the notes are open, the archive
+# waits in .git/locked, and a commit made then would drop it from the repository.
+Notes/*
+!Notes/Notes.enc
+Secrets/*
+!Secrets/Secrets.enc
+.env
+.env.*
+
+# The site has no dependencies, but if it ever gets any — they do not go into
 # the repository, the build installs them.
 node_modules/
 

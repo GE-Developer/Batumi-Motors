@@ -1,0 +1,67 @@
+# Toyota Prius 2015
+#
+# Everything the site shows about this car, apart from two things that sit
+# next to this file: the description, in ru.txt, en.txt and ka.txt, and the
+# photos — every .jpg in this folder, in name order; the first goes on the card.
+# The folder's name is the car's address: /ru/cars/toyota-prius-2015/.
+#
+# An empty value means "not stated", and that line simply does not appear on
+# the page. Codes such as class or fuel are entries of text/*.txt: class = suv
+# shows the class-suv entry. README.md, "Cars", describes every field.
+
+# ─── On the site ────────────────────────────────────────────────────
+# is_active: no takes the car and its pages off the site.
+# is_pinned: yes also puts it on the home page.
+# sort_order: the smaller number comes first.
+is_active  = yes
+is_pinned  = no
+sort_order = 60
+
+# ─── The car ────────────────────────────────────────────────────────
+brand = Toyota
+model = Prius
+year  = 2015
+
+class        = economy
+body         = liftback
+transmission = automatic
+fuel         = hybrid
+fuel_grade   = ai-95
+drive        = fwd
+steering     = left
+seats        = 5
+doors        = 5
+
+engine_l       = 1.8
+power_hp       = 134
+torque_nm      = 142
+acceleration_s = 10.4
+consumption_l  = 4.5
+tank_l         =
+trunk_l        = 445
+clearance_mm   = 140
+weight_kg      = 1395
+
+# Codes separated by commas: the feature-* entries of text/*.txt.
+features = ac, camera-rear, cruise, bluetooth
+
+# ─── Price ──────────────────────────────────────────────────────────
+# Day the price starts from: the price per day, in dollars. A step lasts
+# until the next one begins; the last one has no end.
+tariffs = 1: 42, 2: 40, 3: 37, 8: 35
+
+# ─── Terms ──────────────────────────────────────────────────────────
+# deposit_usd = 0 reads "no deposit". An empty mileage_limit_km reads
+# "unlimited". cross_border is yes or no.
+deposit_usd            = 100
+insurance              = kasko
+min_driver_age         = 21
+min_experience_y       = 2
+mileage_limit_km       = 300
+mileage_free_from_days = 3
+cross_border           = no
+
+# ─── Delivery, the price of one leg ─────────────────────────────────
+# 0 reads "free". Empty means this car does not offer the option.
+delivery_city_usd    = 5
+delivery_airport_usd = 9

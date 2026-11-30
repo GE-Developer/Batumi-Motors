@@ -1,0 +1,19 @@
+# For a team — on the Deals page and on the home page.
+#
+# badge is the text in the circle; leave it empty and there is no circle.
+# Type a minus as − (Alt+Shift+hyphen on a Mac), not as a hyphen: in the
+# large lettering the difference shows. A language may have its own circle —
+# ru.badge, en.badge, ka.badge — when the text in it has words to translate.
+
+is_active  = yes
+sort_order = 20
+badge      = −8%
+
+ru.title = Для команды
+ru.text  = Скидка действует при аренде двух и более автомобилей одновременно.
+
+en.title = For a team
+en.text  = The discount applies when you rent two or more cars at the same time.
+
+ka.title = გუნდისთვის
+ka.text  = ფასდაკლება მოქმედებს ორი ან მეტი ავტომობილის ერთდროულად ქირაობისას.

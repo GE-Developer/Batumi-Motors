@@ -1,0 +1,19 @@
+# Birthday discount — on the Deals page and on the home page.
+#
+# badge is the text in the circle; leave it empty and there is no circle.
+# Type a minus as − (Alt+Shift+hyphen on a Mac), not as a hyphen: in the
+# large lettering the difference shows. A language may have its own circle —
+# ru.badge, en.badge, ka.badge — when the text in it has words to translate.
+
+is_active  = yes
+sort_order = 10
+badge      = −10%
+
+ru.title = Именинникам
+ru.text  = Скидка распространяется на весь срок аренды. Действует накануне дня рождения, в сам день и на следующий день.
+
+en.title = Birthday discount
+en.text  = The discount applies to the entire rental. Valid on the day before your birthday, on the day itself and the day after.
+
+ka.title = დაბადების დღეზე
+ka.text  = ფასდაკლება ვრცელდება ქირაობის მთელ ვადაზე. მოქმედებს დაბადების დღის წინა დღეს, თავად დაბადების დღეს და მომდევნო დღეს.

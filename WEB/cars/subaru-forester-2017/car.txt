@@ -1,0 +1,67 @@
+# Subaru Forester 2017
+#
+# Everything the site shows about this car, apart from two things that sit
+# next to this file: the description, in ru.txt, en.txt and ka.txt, and the
+# photos — every .jpg in this folder, in name order; the first goes on the card.
+# The folder's name is the car's address: /ru/cars/subaru-forester-2017/.
+#
+# An empty value means "not stated", and that line simply does not appear on
+# the page. Codes such as class or fuel are entries of text/*.txt: class = suv
+# shows the class-suv entry. README.md, "Cars", describes every field.
+
+# ─── On the site ────────────────────────────────────────────────────
+# is_active: no takes the car and its pages off the site.
+# is_pinned: yes also puts it on the home page.
+# sort_order: the smaller number comes first.
+is_active  = yes
+is_pinned  = no
+sort_order = 40
+
+# ─── The car ────────────────────────────────────────────────────────
+brand = Subaru
+model = Forester
+year  = 2017
+
+class        = crossover
+body         = crossover
+transmission = cvt
+fuel         = petrol
+fuel_grade   = ai-95
+drive        = awd
+steering     = left
+seats        = 5
+doors        = 5
+
+engine_l       = 2.5
+power_hp       =
+torque_nm      =
+acceleration_s =
+consumption_l  =
+tank_l         =
+trunk_l        =
+clearance_mm   =
+weight_kg      =
+
+# Codes separated by commas: the feature-* entries of text/*.txt.
+features =
+
+# ─── Price ──────────────────────────────────────────────────────────
+# Day the price starts from: the price per day, in dollars. A step lasts
+# until the next one begins; the last one has no end.
+tariffs = 1: 53, 2: 50, 3: 45, 8: 42
+
+# ─── Terms ──────────────────────────────────────────────────────────
+# deposit_usd = 0 reads "no deposit". An empty mileage_limit_km reads
+# "unlimited". cross_border is yes or no.
+deposit_usd            = 100
+insurance              = kasko
+min_driver_age         = 21
+min_experience_y       = 2
+mileage_limit_km       = 300
+mileage_free_from_days = 3
+cross_border           = no
+
+# ─── Delivery, the price of one leg ─────────────────────────────────
+# 0 reads "free". Empty means this car does not offer the option.
+delivery_city_usd    = 5
+delivery_airport_usd = 9

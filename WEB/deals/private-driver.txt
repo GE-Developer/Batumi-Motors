@@ -1,0 +1,19 @@
+# Private driver — on the Deals page and on the home page.
+#
+# badge is the text in the circle; leave it empty and there is no circle.
+# Type a minus as − (Alt+Shift+hyphen on a Mac), not as a hyphen: in the
+# large lettering the difference shows. A language may have its own circle —
+# ru.badge, en.badge, ka.badge — when the text in it has words to translate.
+
+is_active  = yes
+sort_order = 40
+badge      = $90
+
+ru.title = Личный водитель
+ru.text  = С 10:00 до 22:00. Поездка на вашем авто начинается и заканчивается в Батуми.
+
+en.title = Private driver
+en.text  = From 10:00 to 22:00. The trip in your car starts and ends in Batumi.
+
+ka.title = პირადი მძღოლი
+ka.text  = 10:00-დან 22:00-მდე. მოგზაურობა თქვენივე ავტომობილით იწყება და მთავრდება ბათუმში.

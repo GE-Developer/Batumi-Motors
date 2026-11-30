@@ -1,0 +1,19 @@
+# Designated driver — on the Deals page and on the home page.
+#
+# badge is the text in the circle; leave it empty and there is no circle.
+# Type a minus as − (Alt+Shift+hyphen on a Mac), not as a hyphen: in the
+# large lettering the difference shows. A language may have its own circle —
+# ru.badge, en.badge, ka.badge — when the text in it has words to translate.
+
+is_active  = yes
+sort_order = 30
+badge      = $20
+
+ru.title = Трезвый водитель
+ru.text  = Наш водитель приедет и отвезёт вас на вашей арендованной машине. В пределах Батуми.
+
+en.title = Designated driver
+en.text  = Our driver comes to you and takes you home in your rental car. Within Batumi.
+
+ka.title = ფხიზელი მძღოლი
+ka.text  = ჩვენი მძღოლი მოვა და წაგიყვანთ თქვენივე ნაქირავები ავტომობილით. ბათუმის ფარგლებში.
